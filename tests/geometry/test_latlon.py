@@ -100,3 +100,13 @@ def test_num_negative_dms_sequence():
     assert latlon.num((0, -30, 0)) == pytest.approx(-0.5, abs=1e-10)
     assert latlon.num((-0.0, 30, 0)) == pytest.approx(-0.5, abs=1e-10)
     assert latlon.string(latlon.dms(expected), 'lat') == '33°55\'31"S'
+
+
+@pytest.mark.parametrize('value', (-1.5, -0.5, -0.0001, 0.0, 0.5))
+def test_dms_num_round_trip(value):
+    assert latlon.num(latlon.dms(value)) == pytest.approx(value, abs=1e-10)
+
+
+def test_dms_string_keeps_sign_below_one_degree():
+    assert latlon.string(latlon.dms(-0.5), 'lat') == '00°30\'00"S'
+    assert latlon.string(latlon.dms(-0.5), 'lon') == '000°30\'00"W'

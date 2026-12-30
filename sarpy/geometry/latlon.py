@@ -142,6 +142,8 @@ def dms(degrees):
     Returns
     -------
     (int, int, float)
+        The degrees element is the float `-0.0` for values between -1 and 0 degrees,
+        so that the sign is preserved.
     """
 
     degrees_int = int(abs(degrees))	 # integer degrees
@@ -154,7 +156,8 @@ def dms(degrees):
     # Minutes and seconds will always be positive.
     # sign function returns -1, 0, +1 for x < 0, x == 0, x > 0, respectively
     if degrees < 0:
-        degrees_int *= -1
+        # an integer zero can not carry the sign, so use -0.0 between -1 and 0 degrees
+        degrees_int = -degrees_int if degrees_int else -0.0
 
     return degrees_int, minutes_int, seconds
 
